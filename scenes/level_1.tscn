@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://5styt3p000eo"]
 
 [ext_resource type="PackedScene" uid="uid://hst37udpby8b" path="res://scenes/player.tscn" id="1_014kd"]
+[ext_resource type="Script" uid="uid://bwnkr114nkytg" path="res://scenes/game_manager.gd" id="1_pa8r4"]
 [ext_resource type="Texture2D" uid="uid://b2xawat5iijom" path="res://assets/lands/plateform_tiles.png" id="2_bswci"]
 [ext_resource type="PackedScene" uid="uid://crk2sdbp1mgmw" path="res://scenes/kill_zone.tscn" id="3_rus8k"]
 [ext_resource type="PackedScene" uid="uid://dr5t652puke8q" path="res://scenes/flower.tscn" id="4_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://7t7aljdg2n61" path="res://scenes/game_ux.tscn" id="5_4nkto"]
+[ext_resource type="PackedScene" uid="uid://dke1xx3crjgvh" path="res://scenes/gold2.tscn" id="6_fcfvj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("2_bswci")
@@ -1611,6 +1613,10 @@ sources/0 = SubResource("TileSetAtlasSource_bswci")
 
 [node name="Level1" type="Node2D" unique_id=669277460]
 
+[node name="GameManager" type="Node" parent="." unique_id=1610087226]
+unique_name_in_owner = true
+script = ExtResource("1_pa8r4")
+
 [node name="Player" parent="." unique_id=2071965410 instance=ExtResource("1_014kd")]
 z_index = 5
 collision_layer = 3
@@ -1651,3 +1657,18 @@ position = Vector2(72, 78)
 position = Vector2(181, 78)
 
 [node name="GameUX" parent="." unique_id=2056034661 instance=ExtResource("5_4nkto")]
+unique_name_in_owner = true
+
+[node name="AllGolds" type="Node" parent="." unique_id=1666644733]
+
+[node name="Gold" parent="AllGolds" unique_id=96780042 instance=ExtResource("6_fcfvj")]
+position = Vector2(45, 73)
+
+[node name="Gold2" parent="AllGolds" unique_id=941045195 instance=ExtResource("6_fcfvj")]
+position = Vector2(-192, 89)
+
+[node name="Gold3" parent="AllGolds" unique_id=2130249849 instance=ExtResource("6_fcfvj")]
+position = Vector2(-226, 90)
+
+[node name="Gold4" parent="AllGolds" unique_id=369330194 instance=ExtResource("6_fcfvj")]
+position = Vector2(-272, 82)

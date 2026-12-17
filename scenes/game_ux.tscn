@@ -2,7 +2,7 @@
 
 [node name="GameUX" type="CanvasLayer" unique_id=2056034661]
 
-[node name="Label" type="Label" parent="." unique_id=610142953]
+[node name="GoldScore" type="Label" parent="." unique_id=610142953]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
