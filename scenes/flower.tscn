@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dr5t652puke8q"]
+
+[ext_resource type="Texture2D" uid="uid://b2xawat5iijom" path="res://assets/lands/plateform_tiles.png" id="1_8x8dx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8x8dx"]
+atlas = ExtResource("1_8x8dx")
+region = Rect2(672, 544, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yoh7s"]
+atlas = ExtResource("1_8x8dx")
+region = Rect2(640, 544, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agc10"]
+atlas = ExtResource("1_8x8dx")
+region = Rect2(608, 544, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqhtc"]
+atlas = ExtResource("1_8x8dx")
+region = Rect2(576, 544, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_geh3a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8x8dx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yoh7s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agc10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqhtc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="flower" type="AnimatedSprite2D" unique_id=2113428508]
+sprite_frames = SubResource("SpriteFrames_geh3a")
+autoplay = "default"
+frame_progress = 0.2161522
