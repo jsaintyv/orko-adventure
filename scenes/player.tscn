@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://jy7kd0eihfcc" path="res://assets/characters/orko.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://c2n42tpfihpyn" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://bklhfr1wheqm1" path="res://sound/jump.wav" id="3_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -78,3 +79,6 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=627160356]
 position = Vector2(0, 6)
 shape = SubResource("CircleShape2D_gkh53")
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1268572144]
+stream = ExtResource("3_qhqgy")

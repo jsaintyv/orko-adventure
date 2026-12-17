@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dr5t652puke8q" path="res://scenes/flower.tscn" id="4_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://7t7aljdg2n61" path="res://scenes/game_ux.tscn" id="5_4nkto"]
 [ext_resource type="PackedScene" uid="uid://dke1xx3crjgvh" path="res://scenes/gold2.tscn" id="6_fcfvj"]
+[ext_resource type="AudioStream" uid="uid://dky02j2xf7q2p" path="res://music/No More Magic.mp3" id="8_15mv3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("2_bswci")
@@ -1672,3 +1673,9 @@ position = Vector2(-226, 90)
 
 [node name="Gold4" parent="AllGolds" unique_id=369330194 instance=ExtResource("6_fcfvj")]
 position = Vector2(-272, 82)
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1786041116]
+stream = ExtResource("8_15mv3")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bppiguohtfjcc" path="res://scripts/gold_2.gd" id="1_3qlfx"]
 [ext_resource type="Texture2D" uid="uid://kmt2887bcnrf" path="res://assets/items/coin_gold.png" id="1_62vug"]
+[ext_resource type="AudioStream" uid="uid://3f05e5434o5a" path="res://sound/coin2.ogg" id="3_5igxd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ejgt8"]
 radius = 8.663271
@@ -82,4 +83,8 @@ sprite_frames = SubResource("SpriteFrames_f2krx")
 autoplay = "default"
 frame_progress = 0.28627262
 
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="." unique_id=1517748256]
+stream = ExtResource("3_5igxd")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="PickupSound" to="." method="_on_pickup_sound_finished"]
