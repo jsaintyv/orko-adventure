@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dke1xx3crjgvh"]
 
-[ext_resource type="Script" uid="uid://bppiguohtfjcc" path="res://scenes/gold_2.gd" id="1_3qlfx"]
+[ext_resource type="Script" uid="uid://bppiguohtfjcc" path="res://scripts/gold_2.gd" id="1_3qlfx"]
 [ext_resource type="Texture2D" uid="uid://kmt2887bcnrf" path="res://assets/items/coin_gold.png" id="1_62vug"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ejgt8"]
