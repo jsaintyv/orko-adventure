@@ -5,8 +5,18 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
+var killed = false
+
+func setKilled():
+	killed = true
 
 func _physics_process(delta: float) -> void:
+	if killed:
+		velocity = Vector2.ZERO
+		sprite.play("dead")
+		move_and_slide()
+		return
+
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -31,7 +41,6 @@ func _physics_process(delta: float) -> void:
 	
 	if not is_on_floor():
 		sprite.animation = "jump"
-		
 	
 	if direction:
 		velocity.x = direction * SPEED

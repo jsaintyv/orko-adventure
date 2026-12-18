@@ -11,7 +11,7 @@ func _on_body_entered(body: Node2D) -> void:
 		game_manager.add_gold()
 		pickup_sound.play()
 		sprite.visible = false
-	
+		
 		
 func _on_pickup_sound_finished() -> void:
 	queue_free()
