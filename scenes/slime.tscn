@@ -40,19 +40,34 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_e3sih"]
-radius = 25.005
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 2.236068
 
-[node name="Slime" type="Node2D" unique_id=672278078]
+[sub_resource type="CircleShape2D" id="CircleShape2D_e3sih"]
+radius = 8.062258
+
+[node name="Slime" type="CharacterBody2D" unique_id=209617963]
+collision_mask = 3
 script = ExtResource("1_n6pvg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=461000804]
+position = Vector2(-3.1249993, -4.625001)
+scale = Vector2(0.3300781, 0.34960938)
 sprite_frames = SubResource("SpriteFrames_fd6lc")
 autoplay = "default"
 frame_progress = 0.55326515
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1478324930]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_body")
+
 [node name="KillZone" parent="." unique_id=973510532 instance=ExtResource("2_p2gj0")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=1478324928]
-position = Vector2(9, 13.5)
 shape = SubResource("CircleShape2D_e3sih")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=187101780]
+target_position = Vector2(6, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1752297921]
+target_position = Vector2(-5, 0)
