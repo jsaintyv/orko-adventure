@@ -48,3 +48,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
+
+	# Push RigidBody2D objects (crates) on collision
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		var collider := collision.get_collider()
+		if collider is RigidBody2D:
+			var push_direction := -collision.get_normal()
+			collider.apply_central_impulse(push_direction * SPEED * 0.5)

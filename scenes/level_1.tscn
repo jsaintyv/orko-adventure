@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dke1xx3crjgvh" path="res://scenes/gold2.tscn" id="6_fcfvj"]
 [ext_resource type="AudioStream" uid="uid://dky02j2xf7q2p" path="res://music/No More Magic.mp3" id="8_15mv3"]
 [ext_resource type="PackedScene" uid="uid://coq16cpgjff2j" path="res://scenes/slime.tscn" id="10_2y5yt"]
+[ext_resource type="PackedScene" uid="uid://dj57j4t3t74ac" path="res://scenes/crate.tscn" id="11_2os1m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("2_bswci")
@@ -2189,6 +2190,7 @@ script = ExtResource("1_pa8r4")
 [node name="Player" parent="." unique_id=2071965410 instance=ExtResource("1_014kd")]
 unique_name_in_owner = true
 z_index = 5
+position = Vector2(-142, 1)
 collision_layer = 3
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=566927551]
@@ -2250,3 +2252,5 @@ parameters/looping = true
 
 [node name="Slime" parent="." unique_id=672278078 instance=ExtResource("10_2y5yt")]
 position = Vector2(139, 57)
+
+[node name="Crate" parent="." unique_id=57473747 instance=ExtResource("11_2os1m")]

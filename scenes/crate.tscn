@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dj57j4t3t74ac"]
+
+[ext_resource type="Texture2D" uid="uid://bmbc8j5avjsgy" path="res://assets/items/crate.png" id="1_b66cd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b66cd"]
+size = Vector2(249.99997, 239.99997)
+
+[node name="Crate" type="Node" unique_id=57473747]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=407940817]
+linear_damp = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=852520546]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_b66cd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1425439702]
+position = Vector2(-0.4999999, 0)
+scale = Vector2(0.099999994, 0.099999994)
+shape = SubResource("RectangleShape2D_b66cd")
