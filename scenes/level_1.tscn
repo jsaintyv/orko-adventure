@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://dky02j2xf7q2p" path="res://music/No More Magic.mp3" id="8_15mv3"]
 [ext_resource type="PackedScene" uid="uid://coq16cpgjff2j" path="res://scenes/slime.tscn" id="10_2y5yt"]
 [ext_resource type="PackedScene" uid="uid://dj57j4t3t74ac" path="res://scenes/crate.tscn" id="11_2os1m"]
+[ext_resource type="PackedScene" uid="uid://d0levelmenu1" path="res://scenes/level_menu.tscn" id="12_lvlmenu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bswci"]
 texture = ExtResource("2_bswci")
@@ -2254,3 +2255,5 @@ parameters/looping = true
 position = Vector2(139, 57)
 
 [node name="Crate" parent="." unique_id=57473747 instance=ExtResource("11_2os1m")]
+
+[node name="LevelMenu" parent="." unique_id=900000001 instance=ExtResource("12_lvlmenu")]
