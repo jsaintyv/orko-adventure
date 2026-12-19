@@ -9,6 +9,13 @@ const CRATE_SCENE = preload("res://scenes/crate.tscn")
 var killed = false
 var casting = false
 var cast_key_was_pressed = false
+var cast_timer: Timer
+
+func _ready() -> void:
+	cast_timer = Timer.new()
+	cast_timer.wait_time = 0.5
+	cast_timer.one_shot = true
+	add_child(cast_timer)
 
 func setKilled():
 	killed = true
@@ -40,13 +47,14 @@ func _physics_process(delta: float) -> void:
 	if cast_pressed and not cast_key_was_pressed and not casting:
 		casting = true
 		sprite.play("cast")
+		cast_timer.start()
 		spawn_crate()
 	cast_key_was_pressed = cast_pressed
 
 	if casting:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		move_and_slide()
-		if not sprite.is_playing():
+		if cast_timer.is_stopped():
 			casting = false
 		# Still push crates while casting
 		for i in get_slide_collision_count():

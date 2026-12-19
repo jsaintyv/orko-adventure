@@ -19,6 +19,7 @@ Vitki Adventure is a simple 2D platformer built with **Godot 4.8** (GL Compatibi
 - Scenes live in `scenes/`, scripts in `scripts/`; scene/script names use snake_case.
 - Music volume is persisted by the `Settings` autoload in `user://settings.cfg` and applied to the `Music` bus — do not set bus volume directly elsewhere.
 - Menu flow: `main_menu.tscn` → `level_1.tscn` (Chapter 1) or `settings_menu.tscn` (Settings, with a Back button to the main menu).
+- Never run `git commit` autonomously — only commit when the user explicitly asks.
 
 ## Running
 

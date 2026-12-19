@@ -4,6 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://bg4ydqmpke4h6" path="res://assets/characters/orko-banana.png" id="2_qhqgy"]
 [ext_resource type="AudioStream" uid="uid://bklhfr1wheqm1" path="res://sound/jump.wav" id="3_qhqgy"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(256, 128, 128, 128)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("2_qhqgy")
 region = Rect2(512, 512, 128, 128)
@@ -66,6 +74,17 @@ region = Rect2(128, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dqkch"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}],
+"loop": 1,
+"name": &"cast",
+"speed": 2.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tuyoq")
@@ -169,8 +188,9 @@ z_index = 5
 position = Vector2(0, -4)
 scale = Vector2(0.48828125, 0.5)
 sprite_frames = SubResource("SpriteFrames_dqkch")
-animation = &"dead"
+animation = &"cast"
 autoplay = "idle"
+frame_progress = 0.88273096
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=627160356]
 position = Vector2(0, 6)
