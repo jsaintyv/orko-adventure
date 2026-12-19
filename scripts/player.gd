@@ -21,11 +21,37 @@ func _ready() -> void:
 func setKilled():
 	killed = true
 
+func get_casted_node() -> Node:
+	var casted := get_parent().get_node_or_null("casted")
+	if casted == null:
+		casted = Node.new()
+		casted.name = "casted"
+		get_parent().add_child(casted)
+	return casted
+
+func despawn_crate(crate: Node) -> void:
+	var rigid: RigidBody2D = crate.get_node("RigidBody2D")
+	rigid.get_node("Sprite2D").visible = false
+	var casting_anim: AnimatedSprite2D = rigid.get_node("Casting")
+	casting_anim.sprite_frames = casting_anim.sprite_frames.duplicate()
+	casting_anim.sprite_frames.set_animation_loop("casting", false)
+	casting_anim.visible = true
+	casting_anim.play("casting")
+	if pending_crate == rigid:
+		pending_crate = null
+	casting_anim.animation_finished.connect(func() -> void:
+		crate.queue_free()
+	)
+
 func spawn_crate() -> void:
+	var casted := get_casted_node()
+	# Only one casted crate at a time: despawn existing ones
+	for child in casted.get_children():
+		despawn_crate(child)
 	var crate = CRATE_SCENE.instantiate()
 	var offset = Vector2(40, 0) if not sprite.flip_h else Vector2(-40, 0)
 	crate.position = global_position + offset
-	get_parent().add_child(crate)
+	casted.add_child(crate)
 	var rigid: RigidBody2D = crate.get_node("RigidBody2D")
 	rigid.get_node("Sprite2D").visible = false
 	var casting_anim: AnimatedSprite2D = rigid.get_node("Casting")
