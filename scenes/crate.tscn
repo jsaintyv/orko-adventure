@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b66cd"]
 size = Vector2(249.99997, 239.99997)
 
-[node name="Crate" type="Node" unique_id=57473747]
+[node name="Crate" type="Node2D" unique_id=57473747]
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=407940817]
 linear_damp = 2.0
