@@ -1,9 +1,74 @@
 [gd_scene format=3 uid="uid://dj57j4t3t74ac"]
 
 [ext_resource type="Texture2D" uid="uid://bmbc8j5avjsgy" path="res://assets/items/crate.png" id="1_b66cd"]
+[ext_resource type="Texture2D" uid="uid://bg4ydqmpke4h6" path="res://assets/characters/orko-banana.png" id="2_dwt0d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b66cd"]
 size = Vector2(249.99997, 239.99997)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwt0d"]
+atlas = ExtResource("2_dwt0d")
+region = Rect2(128, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn6iu"]
+atlas = ExtResource("2_dwt0d")
+region = Rect2(256, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74u5o"]
+atlas = ExtResource("2_dwt0d")
+region = Rect2(384, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1kl6c"]
+atlas = ExtResource("2_dwt0d")
+region = Rect2(512, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pji31"]
+atlas = ExtResource("2_dwt0d")
+region = Rect2(640, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfg3k"]
+atlas = ExtResource("2_dwt0d")
+region = Rect2(768, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_juhn0"]
+atlas = ExtResource("2_dwt0d")
+region = Rect2(896, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipbef"]
+atlas = ExtResource("2_dwt0d")
+region = Rect2(896, 896, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xu2ic"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwt0d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kn6iu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74u5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1kl6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pji31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dfg3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_juhn0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipbef")
+}],
+"loop": 1,
+"name": &"casting",
+"speed": 5.0
+}]
 
 [node name="Crate" type="Node2D" unique_id=57473747]
 
@@ -18,3 +83,8 @@ texture = ExtResource("1_b66cd")
 position = Vector2(-0.4999999, 0)
 scale = Vector2(0.099999994, 0.099999994)
 shape = SubResource("RectangleShape2D_b66cd")
+
+[node name="Casting" type="AnimatedSprite2D" parent="RigidBody2D" unique_id=415688620]
+visible = false
+sprite_frames = SubResource("SpriteFrames_xu2ic")
+animation = &"casting"
