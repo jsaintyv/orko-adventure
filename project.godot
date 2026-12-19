@@ -10,10 +10,14 @@ config_version=5
 
 [application]
 
-config/name="OrkoAdventure"
-run/main_scene="uid://5styt3p000eo"
+config/name="Vitki Adventure"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Settings="*res://scripts/settings.gd"
 
 [display]
 
