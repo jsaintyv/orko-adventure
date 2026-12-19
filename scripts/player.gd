@@ -10,6 +10,7 @@ var killed = false
 var casting = false
 var cast_key_was_pressed = false
 var cast_timer: Timer
+var pending_crate: RigidBody2D
 
 func _ready() -> void:
 	cast_timer = Timer.new()
@@ -25,6 +26,17 @@ func spawn_crate() -> void:
 	var offset = Vector2(40, 0) if not sprite.flip_h else Vector2(-40, 0)
 	crate.position = global_position + offset
 	get_parent().add_child(crate)
+	var rigid: RigidBody2D = crate.get_node("RigidBody2D")
+	rigid.get_node("Sprite2D").visible = false
+	var casting_anim: AnimatedSprite2D = rigid.get_node("Casting")
+	casting_anim.sprite_frames = casting_anim.sprite_frames.duplicate()
+	casting_anim.sprite_frames.set_animation_loop("casting", false)
+	casting_anim.visible = true
+	casting_anim.play("casting")
+	pending_crate = rigid
+	casting_anim.animation_finished.connect(func() -> void:
+		casting_anim.visible = false
+	)
 
 func _physics_process(delta: float) -> void:
 	if killed:
@@ -32,6 +44,15 @@ func _physics_process(delta: float) -> void:
 		sprite.play("dead")
 		move_and_slide()
 		return
+
+	# Reveal the crate sprite when the casting animation reaches frame 2
+	if is_instance_valid(pending_crate):
+		var anim: AnimatedSprite2D = pending_crate.get_node("Casting")
+		if anim.frame >= 1:
+			pending_crate.get_node("Sprite2D").visible = true
+			pending_crate = null
+	elif pending_crate != null:
+		pending_crate = null
 
 	# Add the gravity.
 	if not is_on_floor():
