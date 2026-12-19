@@ -5,6 +5,12 @@ Simple 2D plateform in GODOT
 A lot of art come from : https://opengameart.org/
 
 
+# Building
+
+## Godot headless, depuis la racine du projet
+godot --headless --export-release "Web" build/web/index.html
+
+
 ## License
 
 GPLv3
